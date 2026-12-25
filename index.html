@@ -106,24 +106,24 @@ input.en{direction:ltr;text-align:left}
 <!-- 1: photo -->
 <section class="screen" id="s-photo">
  <div class="qtitle">תכניס/י את הראש לחור</div>
- <div class="note" style="text-align:right;margin:0 0 10px">ככה נכניס אותך לתמונה של הביטלס. פנים ישר למצלמה, אור טוב.</div>
+ <div class="note" style="text-align:right;margin:0 0 10px">ככה נכניס אותך לתמונה של הביטלס. <b>תתרחק/י קצת: כל הראש, כולל השיער, בתוך החור</b>, עם קצת רווח מסביב. פנים ישר למצלמה, אור טוב.</div>
  <div class="cam" id="cam">
   <video id="vid" playsinline autoplay muted></video>
   <img class="shot" id="shot" alt="" style="display:none">
   <svg viewBox="0 0 300 400" preserveAspectRatio="none" id="board">
-   <defs><mask id="hole"><rect width="300" height="400" fill="#fff"/><ellipse cx="150" cy="165" rx="78" ry="100" fill="#000"/></mask></defs>
+   <defs><mask id="hole"><rect width="300" height="400" fill="#fff"/><ellipse cx="150" cy="160" rx="58" ry="76" fill="#000"/></mask></defs>
    <g mask="url(#hole)">
     <rect width="300" height="400" fill="#f2e8d3"/>
     <!-- mop top -->
-    <path d="M62 150 C55 70 110 40 150 42 C200 40 248 72 238 150 C232 120 215 96 150 94 C88 96 70 120 62 150Z" fill="#2b1d14"/>
+    <path transform="translate(150 160) scale(.76) translate(-150 -165)" d="M62 150 C55 70 110 40 150 42 C200 40 248 72 238 150 C232 120 215 96 150 94 C88 96 70 120 62 150Z" fill="#2b1d14"/>
     <!-- collarless suit -->
-    <path d="M40 400 L52 300 C70 272 110 262 150 262 C190 262 230 272 248 300 L260 400Z" fill="#3a3a3a"/>
-    <path d="M118 266 L150 330 L182 266 C172 262 128 262 118 266Z" fill="#fffaf0"/>
-    <path d="M140 276 L150 300 L160 276Z" fill="#161412"/>
+    <path d="M30 400 L44 280 C64 250 108 238 150 238 C192 238 236 250 256 280 L270 400Z" fill="#3a3a3a"/>
+    <path d="M122 242 L150 300 L178 242 C168 238 132 238 122 242Z" fill="#fffaf0"/>
+    <path d="M141 252 L150 274 L159 252Z" fill="#161412"/>
     <text x="150" y="30" text-anchor="middle" font-family="Anton" font-size="22" fill="#c8202f" letter-spacing="3">THE BEATLES</text>
     <text x="150" y="388" text-anchor="middle" font-family="Special Elite" font-size="11" fill="#f2e8d3" letter-spacing="2">LIVERPOOL · 1963</text>
    </g>
-   <ellipse cx="150" cy="165" rx="78" ry="100" fill="none" stroke="#161412" stroke-width="4"/>
+   <ellipse cx="150" cy="160" rx="58" ry="76" fill="none" stroke="#161412" stroke-width="4"/>
   </svg>
  </div>
  <input type="file" id="file" accept="image/*" capture="user" style="display:none">
@@ -183,7 +183,7 @@ if (!st.dev) st.dev = Math.random().toString(36).slice(2, 10);
 const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch(e) { const f = st.face; st.face = null; try { localStorage.setItem(K, JSON.stringify(st)); } catch(_) {} st.face = f; } };
 const toast = (t, ms = 1800) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms); };
 const g = s => s.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, m, f) => st.g === 'f' ? f : m);
-const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); $('bar').hidden = !['s-q', 's-free'].includes(id); window.scrollTo(0, 0); };
+const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); $('bar').hidden = !['s-q', 's-free'].includes(id); $('skip').hidden = id === 's-free'; window.scrollTo(0, 0); };
 const CATS = DATA.cats, SONGS = DATA.songs, byId = Object.fromEntries(SONGS.map(s => [s.id, s]));
 
 /* ---------- intro ---------- */
@@ -221,15 +221,12 @@ function capture(src, sw, sh, fromCam) {
   if (fromCam) preview = draw(src, b.x, b.y, b.w, b.h, 900, true);
   else {  // a gallery photo: shrink it so the whole head sits in the hole (hole = 400px tall on a 600x800 board)
     const c = document.createElement('canvas'); c.width = 600; c.height = 800; const cx = c.getContext('2d');
-    const k = 560 / sh, w = sw * k; cx.fillStyle = '#000'; cx.fillRect(0, 0, 600, 800);
-    cx.drawImage(src, 300 - w / 2, 330 - 280, w, 560); preview = c.toDataURL('image/jpeg', .85);
+    const k = 420 / sh, w = sw * k; cx.fillStyle = '#000'; cx.fillRect(0, 0, 600, 800);
+    cx.drawImage(src, 300 - w / 2, 320 - 210, w, 420); preview = c.toDataURL('image/jpeg', .85);
   }
   let face;
-  if (fromCam) {  // only what is inside the hole, with room around it
-    const cx = b.x + b.w * .5, cy = b.y + b.h * (165 / 400), hw = b.w * (78 / 300) * 1.5, hh = b.h * (100 / 400) * 1.5;
-    const x = Math.max(0, cx - hw), y = Math.max(0, cy - hh);
-    face = draw(src, x, y, Math.min(sw - x, hw * 2), Math.min(sh - y, hh * 2), 1000, true);
-  } else face = draw(src, 0, 0, sw, sh, 1024, false);  // a gallery photo goes whole
+  if (fromCam) face = draw(src, b.x, b.y, b.w, b.h, 1024, true);  // the whole frame: head, hair, shoulders
+  else face = draw(src, 0, 0, sw, sh, 1024, false);  // a gallery photo goes whole
   return {preview, face};
 }
 function showShot(r) { st.face = r.face; $('shot').src = r.preview; $('shot').style.display = ''; $('vid').style.display = 'none'; $('cam-btns').style.display = 'none'; $('shot-btns').style.display = ''; }
@@ -241,8 +238,11 @@ $('file').onchange = e => {
   img.src = URL.createObjectURL(f);
 };
 $('retake').onclick = () => { st.face = null; startCam(); };
-$('keep').onclick = () => { save(); stopCam(); st.q = 0; renderQ(); show('s-q'); };
-$('skip-photo').onclick = () => { st.face = null; stopCam(); save(); st.q = 0; renderQ(); show('s-q'); };
+$('keep').onclick = () => {
+  stopCam(); st.pre = {beatle: 'JPGR'[Math.floor(Math.random() * 4)], era: ['63', '65', '67', '68'][Math.floor(Math.random() * 4)]};
+  st.run = null; st.swapUrl = null; st.swapErr = null; st.q = 0; save(); renderQ(); show('s-q'); kickSwap();
+};
+$('skip-photo').onclick = () => { st.face = null; st.pre = null; st.run = null; st.swapUrl = null; stopCam(); save(); st.q = 0; renderQ(); show('s-q'); };
 
 /* ---------- questions ---------- */
 function renderQ() {
@@ -271,7 +271,7 @@ $('list').onclick = e => {
 function nextQ() {
   if (!$('s-q').classList.contains('on')) return finish();
   if (st.q < CATS.length - 1) { st.q++; save(); renderQ(); window.scrollTo(0, 0); }
-  else { show('s-free'); $('free0').value = st.free[0] || ''; $('free1').value = st.free[1] || ''; $('next').textContent = 'מי אני? 🥁'; }
+  else { show('s-free'); $('free0').value = st.free[0] || ''; $('free1').value = st.free[1] || ''; $('next').textContent = g('שלח{|י} וגל{ה|י} מי {אתה|את} 🥁'); }
 }
 $('next').onclick = nextQ;
 $('skip').onclick = () => { if ($('s-q').classList.contains('on')) { st.picks[CATS[st.q].id] = []; save(); } else { st.free = ['', '']; } nextQ(); };
@@ -301,6 +301,7 @@ document.querySelectorAll('.ac').forEach((box, n) => {
 const WHO = {J: 'John', P: 'Paul', G: 'George', R: 'Ringo'};
 const ROAST = {"J63": "ג'ון, 1963. מבחוץ: חליפה מגוהצת ותספורת של ילד טוב. מבפנים: {מישהו שכבר מתכנן|מישהי שכבר מתכננת} איך להעליב את המלכה בהופעה הבאה. \"השורות הזולות – תמחאו כפיים. כל השאר – תקשקשו בתכשיטים.\" זה {אתה|את} בכל ארוחת שישי.", "J65": "ג'ון, 1965. {גילית|גילית} את בוב דילן ומאז {אתה בטוח שאתה משורר|את בטוחה שאת משוררת}. {כתבת|כתבת} שיר שכולו צעקה \"Help!\", כולם רקדו, ואף אחד לא שאל אם {אתה|את} בסדר. אנחנו שואלים: {אתה|את} בסדר?", "J67": "ג'ון, 1967. משקפיים עגולים, אישונים עוד יותר עגולים. {אתה בטוח|את בטוחה} שהמשמעות של החיים מסתתרת בשיר על וולרוס, ו{תסביר|תסבירי} את זה לכל מי שעומד ליד המקרר במסיבה. אף אחד לא ביקש. אף אחד לא הבין. גוּ גוּ גְ'ג'וּבּ.", "J68": "ג'ון, 1968. {גידלת|גידלת} זקן, {עברת|עברת} לגור במיטה ו{אתה מטיף|את מטיפה} לשלום עולמי – בזמן {שאתה רב|שאת רבה} עם שלושת החברים הכי טובים שלך על מי לא שטף כוס באולפן. Give peace a chance. אבל לא לפול.", "P63": "פול, 1963. {החמוד|החמודה} של הלהקה. אמהות רוצות {אותך|אותך} למשפחה, בנות צורחות, ו{אתה|את} כבר {סופר|סופרת} את הכסף. חיוך מושלם, גבות מושלמות, ומבט שאומר: \"אני מנגן את זה יותר טוב ממך. וגם אשיר את זה. וגם אפיק את זה.\"", "P65": "פול, 1965. {קמת|קמת} בבוקר עם המנגינה של Yesterday בראש, והמילים הראשונות היו \"ביצים מקושקשות\". זאת כל האישיות שלך: גאונות של פעם במאה, ביטחון של תחנת רדיו, וחוסר יכולת מוחלט לעבור ליד פסנתר בלי לנגן עליו.", "P67": "פול, 1967. {אתה המבוגר האחראי שמחליט|את המבוגרת האחראית שמחליטה} שכולם לובשים מדים צבעוניים ומקליטים אלבום קונספט. {אתה מארגן|את מארגנת} את הטיול, {קובע|קובעת} שעת יציאה, ו{נעלב|נעלבת} כשאף אחד לא מגיע. ולגבי השמועות שמתת – לא, {אתה|את} פשוט {עייף|עייפה} מכולם.", "P68": "פול, 1968. {אתה|את} {זה שמגיע|זאת שמגיעה} לג'אם עם עשרה שירים חדשים, {מחלק|מחלקת} לכולם תפקידים ו{מתקן|מתקנת} לג'ורג' את הסולו. \"Hey Jude, don't make it bad\" – זה בדיוק מה ששאר הלהקה אומרת לך כל חזרה.", "G63": "ג'ורג', 1963. {הכי צעיר, הכי שקט, והיחיד שבאמת יודע|הכי צעירה, הכי שקטה, והיחידה שבאמת יודעת} לנגן. {אתה עומד|את עומדת} בצד, {מחייך|מחייכת} בנימוס ו{מחכה|מחכה} שמישהו ייתן לך שיר אחד באלבום. ספוילר: {תחכה|תחכי}. הרבה.", "G65": "ג'ורג', 1965. מישהו סוף סוף הראה לך תלוש משכורת, אז {כתבת|כתבת} את Taxman. ומאז {גילית את הסיטאר ואתה לא מפסיק|גילית את הסיטאר ואת לא מפסיקה} לדבר עליו. אף אחד לא שאל, אבל כולם כבר יודעים איך מכוונים אותו.", "G67": "ג'ורג', 1967. נפשית {אתה|את} כבר בהודו. כולם במסיבה ו{אתה|את} בפינה עם קטורת, {מסביר|מסבירה} שהכול אשליה – כולל השיר שהם מנגנים עכשיו. מעצבן? כן. {הכי מגניב|הכי מגניבה} בחדר? גם כן.", "G68": "ג'ורג', 1968. {כתבת|כתבת} את Something ואת Here Comes the Sun, והלהקה עדיין שמה {אותך|אותך} בצד ב'. {אתה|את} הגיטרה שבוכה בעדינות – ולא רק בשיר. סינטרה אמר שזה שיר האהבה הכי טוב של לנון-מקרטני. אאוץ'.", "R63": "רינגו, 1963. {הגעת אחרון|הגעת אחרונה}, {קיבלת|קיבלת} את הכיסא הכי אחורי, ו{אתה המאושר|את המאושרת} ביותר בחדר. טבעת על כל אצבע, אף אחד לא יודע מה {אתה חושב|את חושבת} – וזה כל הקסם. גם {אתה|את} לא {יודע|יודעת}.", "R65": "רינגו, 1965. כולם כותבים שירים עמוקים על הנפש ו{אתה שר|את שרה} על צוללת צהובה. שישים שנה אחר כך, תנחשו איזה שיר כל ילד בגן יודע לשיר. בדיוק. מי צוחק עכשיו.", "R67": "רינגו, 1967. {אתה צריך|את צריכה} רק קצת עזרה מהחברים כדי לשרוד את הערב. {מתופף|מתופפת} מושלם, לא {מתלונן|מתלוננת}, ו{מבקש|מבקשת} דבר אחד: שמישהו יגיד שהשירה שלך הייתה בסדר. היא הייתה... בסדר.", "R68": "רינגו, 1968. {עזבת|עזבת} את הלהקה לשבועיים, {חזרת|חזרת} ו{מצאת|מצאת} את התופים מכוסים בפרחים. אחר כך {כתבת|כתבת} שיר על גן של תמנון, כי לפעמים {אתה רוצה|את רוצה} רק להיות מתחת לים, רחוק מהוויכוחים של ג'ון ופול. מבינים {אותך|אותך}."};
 function compute() {
+  if (st.face && st.pre) return st.pre;
   const avail = {J: 0, P: 0, G: 0, R: 0}, score = {J: 0, P: 0, G: 0, R: 0};
   SONGS.forEach(s => [...s.singer].forEach(c => avail[c] += 1 / s.singer.length));
   let yw = 0, ys = 0;
@@ -326,16 +327,22 @@ async function send() {
   try { await fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload)}); st.sent = true; save(); } catch (e) {}
 }
 const WAIT = ['מכניסים אותך ללהקה…', 'מסדרים לך תספורת של 1963…', 'מגהצים את החליפה…', 'בריאן אפשטיין חותם איתך…', 'ג׳ורג׳ מכוון לך את הגיטרה…', 'עוד רגע… רינגו מחפש את המקלות'];
+let kicking = null;
+function kickSwap() {  // starts the face swap as soon as the photo is kept
+  if (!st.face || !SWAP || st.run || kicking) return kicking;
+  const t = st.pre || st.result;
+  kicking = fetch(SWAP, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({img: st.face, beatle: t.beatle, era: t.era})})
+    .then(r => r.json()).then(j => { if (!j.run_id) throw new Error(j.error || 'no run'); st.run = j.run_id; st.swapErr = null; save(); })
+    .catch(e => { st.swapErr = e.message; save(); }).finally(() => { kicking = null; });
+  return kicking;
+}
 async function startSwap() {
   if (!st.face || !SWAP) return;
   $('r-wait').hidden = false; let w = 0; const tick = setInterval(() => $('r-waittxt').textContent = WAIT[++w % WAIT.length], 3500);
   try {
-    if (!st.run) {
-      const r = await fetch(SWAP, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({img: st.face, beatle: st.result.beatle, era: st.result.era})});
-      const j = await r.json(); if (!j.run_id) throw new Error(j.error || 'no run'); st.run = j.run_id; save();
-    }
+    if (!st.run) { await kickSwap(); if (!st.run) throw new Error(st.swapErr || 'no run'); }
     for (let i = 0; i < 60; i++) {
-      await new Promise(r => setTimeout(r, 4000));
+      if (i) await new Promise(r => setTimeout(r, 4000));
       const j = await (await fetch(SWAP + '?run=' + encodeURIComponent(st.run))).json();
       if (j.status === 'DONE' && j.url) { st.swapUrl = j.url; save(); return setPhoto(); }
       if (j.status === 'FAILED') throw new Error('failed');
@@ -361,7 +368,7 @@ function renderResult() {
 }
 function finish() {
   st.free = [$('free0').value.trim(), $('free1').value.trim()];
-  st.result = compute(); st.run = null; st.swapUrl = null; save();
+  st.result = compute(); save();
   show('s-drum'); send();
   const msgs = ['סופרים את השירים…', 'מודדים את התספורת…', 'בודקים מי מנגן הכי חזק…'];
   msgs.forEach((m, i) => setTimeout(() => $('drumtxt').textContent = m, i * 900));
@@ -379,10 +386,11 @@ $('share').onclick = async () => {
   }
   if (navigator.share) { try { await navigator.share({text}); } catch (e) {} } else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
 };
-$('again').onclick = () => { st.picks = {}; st.free = ['', '']; st.result = null; st.run = null; st.swapUrl = null; st.q = 0; save(); show('s-intro'); };
+$('again').onclick = () => { st.picks = {}; st.free = ['', '']; st.result = null; st.pre = null; st.run = null; st.swapUrl = null; st.q = 0; save(); show('s-intro'); };
 
 /* ---------- resume ---------- */
 if (st.result) renderResult();
+else if (st.face && st.pre && !st.run) kickSwap();
 </script>
 </body>
 </html>
