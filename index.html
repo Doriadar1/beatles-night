@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Which Beatle Are You? · ערב ביטלס</title>
+<meta property="og:title" content="איזה ביטל את/ה? · ערב ביטלס">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Secular+One&family=Heebo:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2e8d3;--ink:#161412;--red:#c8202f;--mustard:#e2b340;--blue:#1f4e79;--muted:#7a6f60}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Heebo,sans-serif;min-height:100%}
+body{background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px);background-size:6px 6px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:in .35s ease}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.poster{border:4px solid var(--ink);padding:18px 14px 20px;text-align:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);position:relative}
+.poster:before{content:"";position:absolute;inset:6px;border:1.5px solid var(--ink);pointer-events:none}
+.kicker{font-family:'Special Elite',monospace;letter-spacing:.12em;font-size:13px;color:var(--muted);direction:ltr}
+.big{font-family:Anton,sans-serif;font-size:64px;line-height:.92;letter-spacing:.01em;margin:6px 0 2px;direction:ltr;text-transform:uppercase}
+.big .the{display:block;font-size:26px;letter-spacing:.3em}
+.big .b{color:var(--red)}
+.he-title{font-family:'Secular One',sans-serif;font-size:34px;margin:10px 0 4px}
+.band{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;direction:ltr}
+.band span{background:var(--ink);color:var(--paper);font-family:Anton;padding:4px 9px;font-size:15px;letter-spacing:.08em}
+.band span:nth-child(2n){background:var(--red)}
+label.f{display:block;font-weight:700;margin:16px 0 6px;text-align:right}
+input[type=text]{width:100%;font:inherit;font-size:19px;padding:12px 14px;border:3px solid var(--ink);background:#fffaf0;border-radius:0;outline:none}
+input[type=text]:focus{box-shadow:4px 4px 0 var(--red)}
+.seg{display:flex;border:3px solid var(--ink)}.seg button{flex:1;font:inherit;font-weight:700;font-size:17px;padding:10px;background:#fffaf0;border:0;cursor:pointer}
+.seg button+button{border-right:3px solid var(--ink)}.seg button.on{background:var(--ink);color:var(--paper)}
+.btn{display:block;width:100%;font-family:'Secular One';font-size:22px;padding:14px;margin-top:14px;border:3px solid var(--ink);background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fffaf0;color:var(--ink)}.btn.mustard{background:var(--mustard);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}
+.note{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
+/* camera */
+.cam{position:relative;width:100%;aspect-ratio:3/4;background:#000;border:4px solid var(--ink);overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.cam video,.cam img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam video{transform:scaleX(-1)}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cam .hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--ink);font-family:'Secular One';font-size:18px}
+/* questions */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;font-family:'Special Elite';color:var(--muted);direction:rtl}
+.qtitle{font-family:'Secular One';font-size:30px;line-height:1.1;margin:6px 0 2px}
+.qen{font-family:Anton;letter-spacing:.12em;color:var(--red);direction:ltr;text-align:right;text-transform:uppercase;font-size:15px}
+.dots{display:flex;gap:5px;margin:10px 0 12px}.dots i{flex:1;height:6px;background:rgba(0,0,0,.15)}.dots i.done{background:var(--ink)}.dots i.cur{background:var(--red)}
+.song{display:flex;align-items:center;gap:10px;border:3px solid var(--ink);background:#fffaf0;margin:8px 0;padding:10px 12px;cursor:pointer;user-select:none;transition:transform .12s}
+.song .t{flex:1;font-weight:700;font-size:18px;direction:ltr;text-align:left}
+.song .y{font-family:'Special Elite';font-size:12px;color:var(--muted);direction:ltr}
+.song .chk{width:30px;height:30px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:18px;flex:none}
+.song.on{background:var(--ink);color:var(--paper)}.song.on .y{color:#cbbfa8}.song.on .chk{background:var(--red);border-color:var(--paper);color:#fff}
+.song.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.play{flex:none;width:38px;height:38px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:inherit;font-size:14px}
+.count{font-family:Anton;font-size:20px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:4px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:520px;margin:0 auto;display:flex;gap:10px}.bar .btn{margin:0}
+.bar .btn.skip{flex:0 0 32%}
+/* free text */
+.ac{position:relative}.ac ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:#fffaf0;border:3px solid var(--ink);border-top:0;max-height:220px;overflow:auto}
+.ac li{padding:10px 14px;direction:ltr;text-align:left;cursor:pointer;border-top:1px solid rgba(0,0,0,.1)}.ac li:hover,.ac li.hi{background:var(--mustard)}
+input.en{direction:ltr;text-align:left}
+/* reveal */
+.drum{text-align:center;padding-top:22vh}.drum .ds{font-family:Anton;font-size:90px;direction:ltr;animation:pulse .5s infinite alternate}
+@keyframes pulse{from{transform:scale(.9)}to{transform:scale(1.08)}}
+.res-top{text-align:center}
+.res-top .you{font-family:'Secular One';font-size:20px}
+.res-top .name{font-family:Anton;font-size:76px;line-height:.95;color:var(--red);direction:ltr;text-transform:uppercase;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.res-top .era{display:inline-block;background:var(--ink);color:var(--paper);font-family:Anton;letter-spacing:.1em;padding:4px 12px;margin-top:6px;direction:ltr}
+.photo{position:relative;margin:16px 0;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#000}
+.photo img{display:block;width:100%}
+.photo .wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(242,232,211,.82);text-align:center;padding:16px;font-family:'Secular One';font-size:19px}
+.photo .wait .sp{width:46px;height:46px;border:6px solid var(--ink);border-top-color:var(--red);border-radius:50%;animation:spin .9s linear infinite;margin-bottom:10px}
+[hidden]{display:none!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+.roast{font-size:19px;line-height:1.55;background:#fffaf0;border:3px solid var(--ink);padding:14px 16px;position:relative}
+.roast:before{content:"“";position:absolute;top:-26px;right:8px;font-family:Anton;font-size:60px;color:var(--red)}
+.picks{font-size:15px;color:var(--muted);margin-top:12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.foot{text-align:center;font-family:'Special Elite';font-size:12px;color:var(--muted);margin-top:22px;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 0: intro -->
+<section class="screen on" id="s-intro">
+ <div class="poster">
+  <div class="kicker">LIVE · ONE NIGHT ONLY · IN THE LIVING ROOM</div>
+  <div class="big"><span class="the">THE</span><span class="b">BEATLES</span><br>NIGHT</div>
+  <div class="band"><span>JOHN</span><span>PAUL</span><span>GEORGE</span><span>RINGO</span></div>
+  <div class="he-title">איזה ביטל את/ה?</div>
+  <div style="font-size:16px">7 שאלות, בוחרים שירים לערב, ובסוף מגלים מי מהלהקה את/ה.</div>
+ </div>
+ <label class="f" for="nm">איך קוראים לך?</label>
+ <input type="text" id="nm" maxlength="30" autocomplete="name" placeholder="השם שלך">
+ <label class="f">אני</label>
+ <div class="seg" id="gender"><button data-g="m">בן</button><button data-g="f">בת</button></div>
+ <button class="btn" id="go-photo">יאללה ←</button>
+</section>
+
+<!-- 1: photo -->
+<section class="screen" id="s-photo">
+ <div class="qtitle">תכניס/י את הראש לחור</div>
+ <div class="note" style="text-align:right;margin:0 0 10px">ככה נכניס אותך לתמונה של הביטלס. פנים ישר למצלמה, אור טוב.</div>
+ <div class="cam" id="cam">
+  <video id="vid" playsinline autoplay muted></video>
+  <img class="shot" id="shot" alt="" style="display:none">
+  <svg viewBox="0 0 300 400" preserveAspectRatio="none" id="board">
+   <defs><mask id="hole"><rect width="300" height="400" fill="#fff"/><ellipse cx="150" cy="165" rx="78" ry="100" fill="#000"/></mask></defs>
+   <g mask="url(#hole)">
+    <rect width="300" height="400" fill="#f2e8d3"/>
+    <!-- mop top -->
+    <path d="M62 150 C55 70 110 40 150 42 C200 40 248 72 238 150 C232 120 215 96 150 94 C88 96 70 120 62 150Z" fill="#2b1d14"/>
+    <!-- collarless suit -->
+    <path d="M40 400 L52 300 C70 272 110 262 150 262 C190 262 230 272 248 300 L260 400Z" fill="#3a3a3a"/>
+    <path d="M118 266 L150 330 L182 266 C172 262 128 262 118 266Z" fill="#fffaf0"/>
+    <path d="M140 276 L150 300 L160 276Z" fill="#161412"/>
+    <text x="150" y="30" text-anchor="middle" font-family="Anton" font-size="22" fill="#c8202f" letter-spacing="3">THE BEATLES</text>
+    <text x="150" y="388" text-anchor="middle" font-family="Special Elite" font-size="11" fill="#f2e8d3" letter-spacing="2">LIVERPOOL · 1963</text>
+   </g>
+   <ellipse cx="150" cy="165" rx="78" ry="100" fill="none" stroke="#161412" stroke-width="4"/>
+  </svg>
+ </div>
+ <input type="file" id="file" accept="image/*" capture="user" style="display:none">
+ <div class="row2" id="cam-btns"><button class="btn" id="snap">📸 צלם</button><button class="btn ghost" id="upload">מהגלריה</button></div>
+ <div class="row2" id="shot-btns" style="display:none"><button class="btn" id="keep">מעולה ←</button><button class="btn ghost" id="retake">שוב</button></div>
+ <button class="btn ghost" id="skip-photo" style="font-size:17px">דלג/י, בלי תמונה</button>
+</section>
+
+<!-- 2: questions -->
+<section class="screen" id="s-q">
+ <div class="qhead"><span id="qn"></span><span class="count" id="qc"></span></div>
+ <div class="dots" id="dots"></div>
+ <div class="qtitle" id="qt"></div>
+ <div class="qen" id="qe"></div>
+ <div class="note" style="text-align:right;margin:4px 0 0">עד 4 שירים שבא לך לנגן ולשיר הערב</div>
+ <div id="list"></div>
+</section>
+
+<!-- 3: free text -->
+<section class="screen" id="s-free">
+ <div class="qhead"><span>שאלה אחרונה</span></div>
+ <div class="qtitle">ואם היית בוחר/ת לבד?</div>
+ <div class="note" style="text-align:right">עד 2 שירים של הביטלס שחייבים לנגן הערב, גם אם הם לא הופיעו פה. כל אחד שווה 3 נקודות בדירוג.</div>
+ <label class="f">שיר 1</label><div class="ac"><input type="text" class="en" id="free0" placeholder="Start typing…" autocomplete="off"><ul hidden></ul></div>
+ <label class="f">שיר 2</label><div class="ac"><input type="text" class="en" id="free1" placeholder="Start typing…" autocomplete="off"><ul hidden></ul></div>
+</section>
+
+<!-- 4: drum roll -->
+<section class="screen" id="s-drum"><div class="drum"><div class="ds">🥁</div><div class="he-title" id="drumtxt">סופרים את השירים…</div></div></section>
+
+<!-- 5: result -->
+<section class="screen" id="s-res">
+ <div class="res-top"><div class="you" id="r-you"></div><div class="name" id="r-name"></div><div class="era" id="r-era"></div></div>
+ <div class="photo" id="r-photo"><img id="r-img" alt=""><div class="wait" id="r-wait" hidden><div class="sp"></div><div id="r-waittxt">מכניסים אותך ללהקה…</div></div></div>
+ <div class="roast" id="r-roast"></div>
+ <div class="row2"><button class="btn mustard" id="share">📤 שתף</button><button class="btn ghost" id="save" disabled>⬇ שמור תמונה</button></div>
+ <div class="picks" id="r-picks"></div>
+ <button class="btn ghost" id="again" style="font-size:16px">לענות מחדש</button>
+ <div class="foot">PHOTOS: PUBLIC DOMAIN · WIKIMEDIA COMMONS · FACE SWAP BY FINETUNERS</div>
+</section>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in"><button class="btn" id="next">הבא ←</button><button class="btn ghost skip" id="skip">דלג</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"cats": [{"id": "hits", "title": "להיטים שגם סבתא שלך מכירה", "en": "most played"}, {"id": "early", "title": "תספורות, חליפות וצרחות", "en": "1962–1964"}, {"id": "loud", "title": "שירים שיעירו את השכנים", "en": "loud ones"}, {"id": "heart", "title": "שירים לשלוח לאקס בשתיים בלילה", "en": "heartbreak"}, {"id": "trippy", "title": "מה לעזאזל הם שמו בתה?", "en": "trippy"}, {"id": "fire", "title": "שירי מדורה, גם בלי מדורה", "en": "acoustic"}, {"id": "deep", "title": "מיטיבי לכת", "en": "deep cuts"}], "songs": [{"id": "hits0", "cat": "hits", "title": "Here Comes the Sun", "singer": "G", "year": 1969, "yt": "https://www.youtube.com/watch?v=tDEzmaZHuS0"}, {"id": "hits1", "cat": "hits", "title": "Let It Be", "singer": "P", "year": 1970, "yt": "https://www.youtube.com/watch?v=QDYfEBY9NM4"}, {"id": "hits2", "cat": "hits", "title": "Hey Jude", "singer": "P", "year": 1968, "yt": "https://www.youtube.com/watch?v=mQER0A0ej0M"}, {"id": "hits3", "cat": "hits", "title": "Yesterday", "singer": "P", "year": 1965, "yt": "https://www.youtube.com/watch?v=NrgmdOz227I"}, {"id": "hits4", "cat": "hits", "title": "Come Together", "singer": "J", "year": 1969, "yt": "https://www.youtube.com/watch?v=oVW6wJ7MYDM"}, {"id": "hits5", "cat": "hits", "title": "Twist and Shout", "singer": "J", "year": 1963, "yt": "https://www.youtube.com/watch?v=2RicaUqd9Hg"}, {"id": "hits6", "cat": "hits", "title": "Help!", "singer": "J", "year": 1965, "yt": "https://www.youtube.com/watch?v=N4KvafPbauw"}, {"id": "hits7", "cat": "hits", "title": "Something", "singer": "G", "year": 1969, "yt": "https://www.youtube.com/watch?v=uXRvmkQLyTc"}, {"id": "hits8", "cat": "hits", "title": "With a Little Help from My Friends", "singer": "R", "year": 1967, "yt": "https://www.youtube.com/watch?v=0C58ttB2-Qg"}, {"id": "hits9", "cat": "hits", "title": "All You Need Is Love", "singer": "J", "year": 1967, "yt": "https://www.youtube.com/watch?v=4EGczv7iiEk"}, {"id": "early0", "cat": "early", "title": "Love Me Do", "singer": "JP", "year": 1962, "yt": "https://www.youtube.com/watch?v=0pGOFX1D_jg"}, {"id": "early1", "cat": "early", "title": "Please Please Me", "singer": "J", "year": 1963, "yt": "https://www.youtube.com/watch?v=czw8eqepir8"}, {"id": "early2", "cat": "early", "title": "She Loves You", "singer": "JP", "year": 1963, "yt": "https://www.youtube.com/watch?v=nGbWU8S3vzs"}, {"id": "early3", "cat": "early", "title": "I Want to Hold Your Hand", "singer": "JP", "year": 1963, "yt": "https://www.youtube.com/watch?v=v1HDt1tknTc"}, {"id": "early4", "cat": "early", "title": "From Me to You", "singer": "JP", "year": 1963, "yt": "https://www.youtube.com/watch?v=ONcfG9yjsaQ"}, {"id": "early5", "cat": "early", "title": "Can't Buy Me Love", "singer": "P", "year": 1964, "yt": "https://www.youtube.com/watch?v=srwxJUXPHvE"}, {"id": "early6", "cat": "early", "title": "A Hard Day's Night", "singer": "J", "year": 1964, "yt": "https://www.youtube.com/watch?v=AMSiHdrHl0g"}, {"id": "early7", "cat": "early", "title": "All My Loving", "singer": "P", "year": 1963, "yt": "https://www.youtube.com/watch?v=TSpiwK5fig0"}, {"id": "early8", "cat": "early", "title": "I Saw Her Standing There", "singer": "P", "year": 1963, "yt": "https://www.youtube.com/watch?v=oxwAB3SECtc"}, {"id": "early9", "cat": "early", "title": "Boys", "singer": "R", "year": 1963, "yt": "https://www.youtube.com/watch?v=Qr8OuW5JJgQ"}, {"id": "loud0", "cat": "loud", "title": "Helter Skelter", "singer": "P", "year": 1968, "yt": "https://www.youtube.com/watch?v=vWW2SzoAXMo"}, {"id": "loud1", "cat": "loud", "title": "Revolution", "singer": "J", "year": 1968, "yt": "https://www.youtube.com/watch?v=6MbqzDm1uCo"}, {"id": "loud2", "cat": "loud", "title": "Back in the U.S.S.R.", "singer": "P", "year": 1968, "yt": "https://www.youtube.com/watch?v=nS5_EQgbuLc"}, {"id": "loud3", "cat": "loud", "title": "Get Back", "singer": "P", "year": 1969, "yt": "https://www.youtube.com/watch?v=IKJqecxswCA"}, {"id": "loud4", "cat": "loud", "title": "Day Tripper", "singer": "J", "year": 1965, "yt": "https://www.youtube.com/watch?v=2IbPn5j2YKk"}, {"id": "loud5", "cat": "loud", "title": "Paperback Writer", "singer": "P", "year": 1966, "yt": "https://www.youtube.com/watch?v=SepZDSkY4Ro"}, {"id": "loud6", "cat": "loud", "title": "I Feel Fine", "singer": "J", "year": 1964, "yt": "https://www.youtube.com/watch?v=xLBVgnZyuic"}, {"id": "loud7", "cat": "loud", "title": "Birthday", "singer": "P", "year": 1968, "yt": "https://www.youtube.com/watch?v=dhdOPhTHeoE"}, {"id": "loud8", "cat": "loud", "title": "Oh! Darling", "singer": "P", "year": 1969, "yt": "https://www.youtube.com/watch?v=9BznFjbcBVs"}, {"id": "loud9", "cat": "loud", "title": "Taxman", "singer": "G", "year": 1966, "yt": "https://www.youtube.com/watch?v=gMdcE8jdz70"}, {"id": "heart0", "cat": "heart", "title": "Girl", "singer": "J", "year": 1965, "yt": "https://www.youtube.com/watch?v=mmiSKzlzuI0"}, {"id": "heart1", "cat": "heart", "title": "In My Life", "singer": "J", "year": 1965, "yt": "https://www.youtube.com/watch?v=ngzQTxXEcxQ"}, {"id": "heart2", "cat": "heart", "title": "For No One", "singer": "P", "year": 1966, "yt": "https://www.youtube.com/watch?v=hgJ7dmr_ysU"}, {"id": "heart3", "cat": "heart", "title": "I'm a Loser", "singer": "J", "year": 1964, "yt": "https://www.youtube.com/watch?v=f70Z3cvrQd0"}, {"id": "heart4", "cat": "heart", "title": "You've Got to Hide Your Love Away", "singer": "J", "year": 1965, "yt": "https://www.youtube.com/watch?v=V8nLraecPRY"}, {"id": "heart5", "cat": "heart", "title": "Don't Let Me Down", "singer": "J", "year": 1969, "yt": "https://www.youtube.com/watch?v=EyHKuyGsu4U"}, {"id": "heart6", "cat": "heart", "title": "The Long and Winding Road", "singer": "P", "year": 1970, "yt": "https://www.youtube.com/watch?v=NR0u_qjq2fM"}, {"id": "heart7", "cat": "heart", "title": "If I Fell", "singer": "J", "year": 1964, "yt": "https://www.youtube.com/watch?v=F_80s6S_7Vw"}, {"id": "heart8", "cat": "heart", "title": "I'll Follow the Sun", "singer": "P", "year": 1964, "yt": "https://www.youtube.com/watch?v=28d_A_NuJ7A"}, {"id": "heart9", "cat": "heart", "title": "While My Guitar Gently Weeps", "singer": "G", "year": 1968, "yt": "https://www.youtube.com/watch?v=YFDg-pgE0Hk"}, {"id": "trippy0", "cat": "trippy", "title": "Lucy in the Sky with Diamonds", "singer": "J", "year": 1967, "yt": "https://www.youtube.com/watch?v=aGPTfxdw_lw"}, {"id": "trippy1", "cat": "trippy", "title": "Strawberry Fields Forever", "singer": "J", "year": 1967, "yt": "https://www.youtube.com/watch?v=HtUH9z_Oey8"}, {"id": "trippy2", "cat": "trippy", "title": "I Am the Walrus", "singer": "J", "year": 1967, "yt": "https://www.youtube.com/watch?v=t1Jm5epJr10"}, {"id": "trippy3", "cat": "trippy", "title": "Tomorrow Never Knows", "singer": "J", "year": 1966, "yt": "https://www.youtube.com/watch?v=m4BuziKGMy4"}, {"id": "trippy4", "cat": "trippy", "title": "Yellow Submarine", "singer": "R", "year": 1966, "yt": "https://www.youtube.com/watch?v=ZhxJAxa77sE"}, {"id": "trippy5", "cat": "trippy", "title": "A Day in the Life", "singer": "JP", "year": 1967, "yt": "https://www.youtube.com/watch?v=UYeV7jLBXvA"}, {"id": "trippy6", "cat": "trippy", "title": "Magical Mystery Tour", "singer": "P", "year": 1967, "yt": "https://www.youtube.com/watch?v=yI-xkGwygoM"}, {"id": "trippy7", "cat": "trippy", "title": "Within You Without You", "singer": "G", "year": 1967, "yt": "https://www.youtube.com/watch?v=HsffxGyY4ck"}, {"id": "trippy8", "cat": "trippy", "title": "Being for the Benefit of Mr. Kite!", "singer": "J", "year": 1967, "yt": "https://www.youtube.com/watch?v=bJVWZy4QOy0"}, {"id": "trippy9", "cat": "trippy", "title": "Penny Lane", "singer": "P", "year": 1967, "yt": "https://www.youtube.com/watch?v=z7syIxQCquo"}, {"id": "fire0", "cat": "fire", "title": "Blackbird", "singer": "P", "year": 1968, "yt": "https://www.youtube.com/watch?v=Man4Xw8Xypo"}, {"id": "fire1", "cat": "fire", "title": "Norwegian Wood", "singer": "J", "year": 1965, "yt": "https://www.youtube.com/watch?v=hqDgdRrh9Pk"}, {"id": "fire2", "cat": "fire", "title": "Michelle", "singer": "P", "year": 1965, "yt": "https://www.youtube.com/watch?v=WoBLi5eE-wY"}, {"id": "fire3", "cat": "fire", "title": "Julia", "singer": "J", "year": 1968, "yt": "https://www.youtube.com/watch?v=TZip_br_v3w"}, {"id": "fire4", "cat": "fire", "title": "Mother Nature's Son", "singer": "P", "year": 1968, "yt": "https://www.youtube.com/watch?v=TMMiXjwhODU"}, {"id": "fire5", "cat": "fire", "title": "Here, There and Everywhere", "singer": "P", "year": 1966, "yt": "https://www.youtube.com/watch?v=FusIKjztap8"}, {"id": "fire6", "cat": "fire", "title": "And I Love Her", "singer": "P", "year": 1964, "yt": "https://www.youtube.com/watch?v=5tc0gLSSU1M"}, {"id": "fire7", "cat": "fire", "title": "I've Just Seen a Face", "singer": "P", "year": 1965, "yt": "https://www.youtube.com/watch?v=m8LbJfC0SYM"}, {"id": "fire8", "cat": "fire", "title": "Rocky Raccoon", "singer": "P", "year": 1968, "yt": "https://www.youtube.com/watch?v=sDcDCZGcZj8"}, {"id": "fire9", "cat": "fire", "title": "Two of Us", "singer": "PJ", "year": 1970, "yt": "https://www.youtube.com/watch?v=cLQox8e9688"}, {"id": "deep0", "cat": "deep", "title": "Hey Bulldog", "singer": "J", "year": 1969, "yt": "https://www.youtube.com/watch?v=3loZHihta1M"}, {"id": "deep1", "cat": "deep", "title": "Dear Prudence", "singer": "J", "year": 1968, "yt": "https://www.youtube.com/watch?v=wQA59IkCF5I"}, {"id": "deep2", "cat": "deep", "title": "Rain", "singer": "J", "year": 1966, "yt": "https://www.youtube.com/watch?v=cK5G8fPmWeA"}, {"id": "deep3", "cat": "deep", "title": "And Your Bird Can Sing", "singer": "J", "year": 1966, "yt": "https://www.youtube.com/watch?v=BxxFAW3uGhM"}, {"id": "deep4", "cat": "deep", "title": "Old Brown Shoe", "singer": "G", "year": 1969, "yt": "https://www.youtube.com/watch?v=OQ4kZOg1poE"}, {"id": "deep5", "cat": "deep", "title": "I Me Mine", "singer": "G", "year": 1970, "yt": "https://www.youtube.com/watch?v=rTEIgJsddyM"}, {"id": "deep6", "cat": "deep", "title": "Octopus's Garden", "singer": "R", "year": 1969, "yt": "https://www.youtube.com/watch?v=A7coEcXjd7Q"}, {"id": "deep7", "cat": "deep", "title": "Don't Pass Me By", "singer": "R", "year": 1968, "yt": "https://www.youtube.com/watch?v=KSYc24ynh8g"}, {"id": "deep8", "cat": "deep", "title": "I've Got a Feeling", "singer": "PJ", "year": 1970, "yt": "https://www.youtube.com/watch?v=DbKPZd5oihc"}, {"id": "deep9", "cat": "deep", "title": "Dig a Pony", "singer": "J", "year": 1970, "yt": "https://www.youtube.com/watch?v=LpdJE7HG8Ls"}]};
+const ERAS = {"63": {"year": "1963", "en": "Beatlemania"}, "65": {"year": "1965", "en": "Help! era"}, "67": {"year": "1967", "en": "Sgt. Pepper"}, "68": {"year": "1968", "en": "White Album"}};
+const CATALOG = ["A Day in the Life", "A Hard Day's Night", "A Taste of Honey", "Across the Universe", "Act Naturally", "All I've Got to Do", "All My Loving", "All Together Now", "All You Need Is Love", "And I Love Her", "And Your Bird Can Sing", "Anna (Go to Him)", "Another Girl", "Any Time at All", "Ask Me Why", "Baby It's You", "Baby's in Black", "Baby, You're a Rich Man", "Back in the U.S.S.R.", "Because", "Being for the Benefit of Mr. Kite!", "Birthday", "Blackbird", "Blue Jay Way", "Boys", "Can't Buy Me Love", "Carry That Weight", "Chains", "Come Together", "Cry Baby Cry", "Day Tripper", "Dear Prudence", "Devil in Her Heart", "Dig a Pony", "Dig It", "Dizzy Miss Lizzy", "Do You Want to Know a Secret", "Doctor Robert", "Don't Bother Me", "Don't Let Me Down", "Don't Pass Me By", "Drive My Car", "Eight Days a Week", "Eleanor Rigby", "Every Little Thing", "Everybody's Got Something to Hide Except Me and My Monkey", "Everybody's Trying to Be My Baby", "Fixing a Hole", "Flying", "For No One", "For You Blue", "Free as a Bird", "From Me to You", "Get Back", "Getting Better", "Girl", "Glass Onion", "Golden Slumbers", "Good Day Sunshine", "Good Morning Good Morning", "Good Night", "Got to Get You into My Life", "Happiness Is a Warm Gun", "Hello, Goodbye", "Help!", "Helter Skelter", "Her Majesty", "Here Comes the Sun", "Here, There and Everywhere", "Hey Bulldog", "Hey Jude", "Hold Me Tight", "Honey Don't", "Honey Pie", "I Am the Walrus", "I Call Your Name", "I Don't Want to Spoil the Party", "I Feel Fine", "I Me Mine", "I Need You", "I Saw Her Standing There", "I Should Have Known Better", "I Wanna Be Your Man", "I Want to Hold Your Hand", "I Want to Tell You", "I Want You (She's So Heavy)", "I Will", "I'll Be Back", "I'll Cry Instead", "I'll Follow the Sun", "I'll Get You", "I'm a Loser", "I'm Down", "I'm Happy Just to Dance with You", "I'm Looking Through You", "I'm Only Sleeping", "I'm So Tired", "I've Got a Feeling", "I've Just Seen a Face", "If I Fell", "If I Needed Someone", "In My Life", "It Won't Be Long", "It's All Too Much", "It's Only Love", "Julia", "Kansas City", "Lady Madonna", "Let It Be", "Little Child", "Long Tall Sally", "Long, Long, Long", "Love Me Do", "Love You To", "Lovely Rita", "Lucy in the Sky with Diamonds", "Maggie Mae", "Magical Mystery Tour", "Martha My Dear", "Matchbox", "Maxwell's Silver Hammer", "Mean Mr. Mustard", "Michelle", "Misery", "Money (That's What I Want)", "Mother Nature's Son", "Mr. Moonlight", "No Reply", "Norwegian Wood", "Not a Second Time", "Now and Then", "Nowhere Man", "Ob-La-Di, Ob-La-Da", "Octopus's Garden", "Oh! Darling", "Old Brown Shoe", "One After 909", "Only a Northern Song", "P.S. I Love You", "Paperback Writer", "Penny Lane", "Piggies", "Please Mister Postman", "Please Please Me", "Polythene Pam", "Rain", "Real Love", "Revolution", "Revolution 1", "Revolution 9", "Rock and Roll Music", "Rocky Raccoon", "Roll Over Beethoven", "Run for Your Life", "Savoy Truffle", "Sexy Sadie", "Sgt. Pepper's Lonely Hearts Club Band", "She Came In Through the Bathroom Window", "She Loves You", "She Said She Said", "She's a Woman", "She's Leaving Home", "Slow Down", "Something", "Strawberry Fields Forever", "Sun King", "Taxman", "Tell Me What You See", "Tell Me Why", "Thank You Girl", "The Ballad of John and Yoko", "The Continuing Story of Bungalow Bill", "The End", "The Fool on the Hill", "The Inner Light", "The Long and Winding Road", "The Night Before", "The Word", "There's a Place", "Things We Said Today", "Think for Yourself", "This Boy", "Ticket to Ride", "Till There Was You", "Tomorrow Never Knows", "Twist and Shout", "Two of Us", "Wait", "We Can Work It Out", "What Goes On", "What You're Doing", "When I Get Home", "When I'm Sixty-Four", "While My Guitar Gently Weeps", "Why Don't We Do It in the Road?", "Wild Honey Pie", "With a Little Help from My Friends", "Within You Without You", "Words of Love", "Yellow Submarine", "Yer Blues", "Yes It Is", "Yesterday", "You Can't Do That", "You Know My Name (Look Up the Number)", "You Like Me Too Much", "You Never Give Me Your Money", "You Really Got a Hold on Me", "You Won't See Me", "You're Going to Lose That Girl", "You've Got to Hide Your Love Away", "Your Mother Should Know"];
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwp9dylJ5xvbOynxmyFbE_sPuDVgtvKJZ_Y90c9161ZNrGLMyJ9f7smaPwChdsghCnv/exec";
+const SWAP = "https://mwtb5yixjcntlsn3fvuwfhjmbm0cmzsx.lambda-url.us-west-1.on.aws/";
+const K = 'beatles.v1';
+const $ = id => document.getElementById(id);
+const st = {name:'', g:'m', face:null, q:0, picks:{}, free:['',''], result:null, run:null, swapUrl:null, sent:false, dev:''};
+try { Object.assign(st, JSON.parse(localStorage.getItem(K) || '{}')); } catch(e) {}
+if (!st.dev) st.dev = Math.random().toString(36).slice(2, 10);
+const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch(e) { const f = st.face; st.face = null; try { localStorage.setItem(K, JSON.stringify(st)); } catch(_) {} st.face = f; } };
+const toast = (t, ms = 1800) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms); };
+const g = s => s.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, m, f) => st.g === 'f' ? f : m);
+const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); $('bar').hidden = !['s-q', 's-free'].includes(id); window.scrollTo(0, 0); };
+const CATS = DATA.cats, SONGS = DATA.songs, byId = Object.fromEntries(SONGS.map(s => [s.id, s]));
+
+/* ---------- intro ---------- */
+$('nm').value = st.name;
+const setG = v => { st.g = v; document.querySelectorAll('#gender button').forEach(b => b.classList.toggle('on', b.dataset.g === v)); };
+setG(st.g);
+$('gender').onclick = e => { if (e.target.dataset.g) { setG(e.target.dataset.g); save(); } };
+$('go-photo').onclick = () => {
+  st.name = $('nm').value.trim();
+  if (!st.name) { toast('קודם שם 🙂'); $('nm').focus(); return; }
+  save(); show('s-photo'); startCam();
+};
+
+/* ---------- photo ---------- */
+let stream = null;
+async function startCam() {
+  $('shot').style.display = 'none'; $('vid').style.display = ''; $('cam-btns').style.display = ''; $('shot-btns').style.display = 'none';
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 1280}}, audio: false});
+    $('vid').srcObject = stream;
+  } catch (e) { $('snap').style.display = 'none'; toast('אין גישה למצלמה — אפשר מהגלריה', 2600); }
+}
+const stopCam = () => { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } };
+// the hole: centre (50%, 41%) of a 3:4 box shown with object-fit:cover
+function box(sw, sh) { const r = 3 / 4; return sw / sh > r ? {x: (sw - sh * r) / 2, y: 0, w: sh * r, h: sh} : {x: 0, y: (sh - sw / r) / 2, w: sw, h: sw / r}; }
+function draw(src, x, y, w, h, max, mirror) {
+  const s = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas');
+  c.width = Math.round(w * s); c.height = Math.round(h * s);
+  const cx = c.getContext('2d'); if (mirror) { cx.translate(c.width, 0); cx.scale(-1, 1); }
+  cx.drawImage(src, x, y, w, h, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .88);
+}
+function capture(src, sw, sh, fromCam) {
+  const b = box(sw, sh);
+  let preview;
+  if (fromCam) preview = draw(src, b.x, b.y, b.w, b.h, 900, true);
+  else {  // a gallery photo: shrink it so the whole head sits in the hole (hole = 400px tall on a 600x800 board)
+    const c = document.createElement('canvas'); c.width = 600; c.height = 800; const cx = c.getContext('2d');
+    const k = 560 / sh, w = sw * k; cx.fillStyle = '#000'; cx.fillRect(0, 0, 600, 800);
+    cx.drawImage(src, 300 - w / 2, 330 - 280, w, 560); preview = c.toDataURL('image/jpeg', .85);
+  }
+  let face;
+  if (fromCam) {  // only what is inside the hole, with room around it
+    const cx = b.x + b.w * .5, cy = b.y + b.h * (165 / 400), hw = b.w * (78 / 300) * 1.5, hh = b.h * (100 / 400) * 1.5;
+    const x = Math.max(0, cx - hw), y = Math.max(0, cy - hh);
+    face = draw(src, x, y, Math.min(sw - x, hw * 2), Math.min(sh - y, hh * 2), 1000, true);
+  } else face = draw(src, 0, 0, sw, sh, 1024, false);  // a gallery photo goes whole
+  return {preview, face};
+}
+function showShot(r) { st.face = r.face; $('shot').src = r.preview; $('shot').style.display = ''; $('vid').style.display = 'none'; $('cam-btns').style.display = 'none'; $('shot-btns').style.display = ''; }
+$('snap').onclick = () => { const v = $('vid'); if (!v.videoWidth) return toast('רגע, המצלמה נדלקת…'); showShot(capture(v, v.videoWidth, v.videoHeight, true)); stopCam(); };
+$('upload').onclick = () => $('file').click();
+$('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => { stopCam(); showShot(capture(img, img.naturalWidth, img.naturalHeight, false)); URL.revokeObjectURL(img.src); };
+  img.src = URL.createObjectURL(f);
+};
+$('retake').onclick = () => { st.face = null; startCam(); };
+$('keep').onclick = () => { save(); stopCam(); st.q = 0; renderQ(); show('s-q'); };
+$('skip-photo').onclick = () => { st.face = null; stopCam(); save(); st.q = 0; renderQ(); show('s-q'); };
+
+/* ---------- questions ---------- */
+function renderQ() {
+  const c = CATS[st.q], sel = st.picks[c.id] || [];
+  $('qn').textContent = `שאלה ${st.q + 1} מתוך ${CATS.length + 1}`;
+  $('qc').textContent = `${sel.length}/4`;
+  $('dots').innerHTML = [...CATS, 0].map((_, i) => `<i class="${i < st.q ? 'done' : i === st.q ? 'cur' : ''}"></i>`).join('');
+  $('qt').textContent = c.title; $('qe').textContent = c.en;
+  $('list').innerHTML = SONGS.filter(s => s.cat === c.id).map(s => `
+    <div class="song ${sel.includes(s.id) ? 'on' : ''}" data-id="${s.id}">
+      <div class="chk">${sel.includes(s.id) ? '✓' : ''}</div>
+      <div class="t">${s.title}<div class="y">${s.year}</div></div>
+      <a class="play" href="${s.yt}" target="_blank" rel="noopener" title="להאזנה">▶</a>
+    </div>`).join('');
+  $('next').textContent = st.q === CATS.length - 1 ? 'לשאלה האחרונה ←' : 'הבא ←';
+}
+$('list').onclick = e => {
+  if (e.target.closest('.play')) return;
+  const row = e.target.closest('.song'); if (!row) return;
+  const c = CATS[st.q].id, sel = st.picks[c] = st.picks[c] || [], id = row.dataset.id, i = sel.indexOf(id);
+  if (i >= 0) sel.splice(i, 1);
+  else if (sel.length >= 4) { row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake'); return toast('עד 4 שירים בכל שאלה'); }
+  else sel.push(id);
+  save(); renderQ();
+};
+function nextQ() {
+  if (!$('s-q').classList.contains('on')) return finish();
+  if (st.q < CATS.length - 1) { st.q++; save(); renderQ(); window.scrollTo(0, 0); }
+  else { show('s-free'); $('free0').value = st.free[0] || ''; $('free1').value = st.free[1] || ''; $('next').textContent = 'מי אני? 🥁'; }
+}
+$('next').onclick = nextQ;
+$('skip').onclick = () => { if ($('s-q').classList.contains('on')) { st.picks[CATS[st.q].id] = []; save(); } else { st.free = ['', '']; } nextQ(); };
+
+/* ---------- free text + autocomplete ---------- */
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+document.querySelectorAll('.ac').forEach((box, n) => {
+  const inp = box.querySelector('input'), ul = box.querySelector('ul'); let hi = -1, items = [];
+  const close = () => { ul.hidden = true; hi = -1; };
+  inp.addEventListener('input', () => {
+    st.free[n] = inp.value.trim(); save();
+    const q = norm(inp.value); if (q.length < 2) return close();
+    items = CATALOG.filter(t => norm(t).includes(q)).sort((a, b) => norm(a).indexOf(q) - norm(b).indexOf(q)).slice(0, 8);
+    ul.innerHTML = items.map((t, i) => `<li data-i="${i}">${t}</li>`).join(''); ul.hidden = !items.length;
+  });
+  inp.addEventListener('keydown', e => {
+    if (ul.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; [...ul.children].forEach((li, i) => li.classList.toggle('hi', i === hi)); e.preventDefault(); }
+    if (e.key === 'Enter' && hi >= 0) { pick(items[hi]); e.preventDefault(); }
+  });
+  const pick = t => { inp.value = t; st.free[n] = t; save(); close(); };
+  ul.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
+  inp.addEventListener('blur', () => setTimeout(close, 150));
+});
+
+/* ---------- result ---------- */
+const WHO = {J: 'John', P: 'Paul', G: 'George', R: 'Ringo'};
+const ROAST = {"J63": "ג'ון, 1963. מבחוץ: חליפה מגוהצת ותספורת של ילד טוב. מבפנים: {מישהו שכבר מתכנן|מישהי שכבר מתכננת} איך להעליב את המלכה בהופעה הבאה. \"השורות הזולות – תמחאו כפיים. כל השאר – תקשקשו בתכשיטים.\" זה {אתה|את} בכל ארוחת שישי.", "J65": "ג'ון, 1965. {גילית|גילית} את בוב דילן ומאז {אתה בטוח שאתה משורר|את בטוחה שאת משוררת}. {כתבת|כתבת} שיר שכולו צעקה \"Help!\", כולם רקדו, ואף אחד לא שאל אם {אתה|את} בסדר. אנחנו שואלים: {אתה|את} בסדר?", "J67": "ג'ון, 1967. משקפיים עגולים, אישונים עוד יותר עגולים. {אתה בטוח|את בטוחה} שהמשמעות של החיים מסתתרת בשיר על וולרוס, ו{תסביר|תסבירי} את זה לכל מי שעומד ליד המקרר במסיבה. אף אחד לא ביקש. אף אחד לא הבין. גוּ גוּ גְ'ג'וּבּ.", "J68": "ג'ון, 1968. {גידלת|גידלת} זקן, {עברת|עברת} לגור במיטה ו{אתה מטיף|את מטיפה} לשלום עולמי – בזמן {שאתה רב|שאת רבה} עם שלושת החברים הכי טובים שלך על מי לא שטף כוס באולפן. Give peace a chance. אבל לא לפול.", "P63": "פול, 1963. {החמוד|החמודה} של הלהקה. אמהות רוצות {אותך|אותך} למשפחה, בנות צורחות, ו{אתה|את} כבר {סופר|סופרת} את הכסף. חיוך מושלם, גבות מושלמות, ומבט שאומר: \"אני מנגן את זה יותר טוב ממך. וגם אשיר את זה. וגם אפיק את זה.\"", "P65": "פול, 1965. {קמת|קמת} בבוקר עם המנגינה של Yesterday בראש, והמילים הראשונות היו \"ביצים מקושקשות\". זאת כל האישיות שלך: גאונות של פעם במאה, ביטחון של תחנת רדיו, וחוסר יכולת מוחלט לעבור ליד פסנתר בלי לנגן עליו.", "P67": "פול, 1967. {אתה המבוגר האחראי שמחליט|את המבוגרת האחראית שמחליטה} שכולם לובשים מדים צבעוניים ומקליטים אלבום קונספט. {אתה מארגן|את מארגנת} את הטיול, {קובע|קובעת} שעת יציאה, ו{נעלב|נעלבת} כשאף אחד לא מגיע. ולגבי השמועות שמתת – לא, {אתה|את} פשוט {עייף|עייפה} מכולם.", "P68": "פול, 1968. {אתה|את} {זה שמגיע|זאת שמגיעה} לג'אם עם עשרה שירים חדשים, {מחלק|מחלקת} לכולם תפקידים ו{מתקן|מתקנת} לג'ורג' את הסולו. \"Hey Jude, don't make it bad\" – זה בדיוק מה ששאר הלהקה אומרת לך כל חזרה.", "G63": "ג'ורג', 1963. {הכי צעיר, הכי שקט, והיחיד שבאמת יודע|הכי צעירה, הכי שקטה, והיחידה שבאמת יודעת} לנגן. {אתה עומד|את עומדת} בצד, {מחייך|מחייכת} בנימוס ו{מחכה|מחכה} שמישהו ייתן לך שיר אחד באלבום. ספוילר: {תחכה|תחכי}. הרבה.", "G65": "ג'ורג', 1965. מישהו סוף סוף הראה לך תלוש משכורת, אז {כתבת|כתבת} את Taxman. ומאז {גילית את הסיטאר ואתה לא מפסיק|גילית את הסיטאר ואת לא מפסיקה} לדבר עליו. אף אחד לא שאל, אבל כולם כבר יודעים איך מכוונים אותו.", "G67": "ג'ורג', 1967. נפשית {אתה|את} כבר בהודו. כולם במסיבה ו{אתה|את} בפינה עם קטורת, {מסביר|מסבירה} שהכול אשליה – כולל השיר שהם מנגנים עכשיו. מעצבן? כן. {הכי מגניב|הכי מגניבה} בחדר? גם כן.", "G68": "ג'ורג', 1968. {כתבת|כתבת} את Something ואת Here Comes the Sun, והלהקה עדיין שמה {אותך|אותך} בצד ב'. {אתה|את} הגיטרה שבוכה בעדינות – ולא רק בשיר. סינטרה אמר שזה שיר האהבה הכי טוב של לנון-מקרטני. אאוץ'.", "R63": "רינגו, 1963. {הגעת אחרון|הגעת אחרונה}, {קיבלת|קיבלת} את הכיסא הכי אחורי, ו{אתה המאושר|את המאושרת} ביותר בחדר. טבעת על כל אצבע, אף אחד לא יודע מה {אתה חושב|את חושבת} – וזה כל הקסם. גם {אתה|את} לא {יודע|יודעת}.", "R65": "רינגו, 1965. כולם כותבים שירים עמוקים על הנפש ו{אתה שר|את שרה} על צוללת צהובה. שישים שנה אחר כך, תנחשו איזה שיר כל ילד בגן יודע לשיר. בדיוק. מי צוחק עכשיו.", "R67": "רינגו, 1967. {אתה צריך|את צריכה} רק קצת עזרה מהחברים כדי לשרוד את הערב. {מתופף|מתופפת} מושלם, לא {מתלונן|מתלוננת}, ו{מבקש|מבקשת} דבר אחד: שמישהו יגיד שהשירה שלך הייתה בסדר. היא הייתה... בסדר.", "R68": "רינגו, 1968. {עזבת|עזבת} את הלהקה לשבועיים, {חזרת|חזרת} ו{מצאת|מצאת} את התופים מכוסים בפרחים. אחר כך {כתבת|כתבת} שיר על גן של תמנון, כי לפעמים {אתה רוצה|את רוצה} רק להיות מתחת לים, רחוק מהוויכוחים של ג'ון ופול. מבינים {אותך|אותך}."};
+function compute() {
+  const avail = {J: 0, P: 0, G: 0, R: 0}, score = {J: 0, P: 0, G: 0, R: 0};
+  SONGS.forEach(s => [...s.singer].forEach(c => avail[c] += 1 / s.singer.length));
+  let yw = 0, ys = 0;
+  const add = (s, w) => { [...s.singer].forEach(c => score[c] += w / s.singer.length); ys += s.year * w; yw += w; };
+  Object.values(st.picks).flat().forEach(id => byId[id] && add(byId[id], 1));
+  st.free.forEach(t => { const s = SONGS.find(x => norm(x.title) === norm(t || '')); if (s) add(s, 3); });
+  const rel = Object.keys(score).map(k => [k, score[k] / Math.sqrt(avail[k]) + Math.random() * 1e-3]);
+  let beatle = yw ? rel.sort((a, b) => b[1] - a[1])[0][0] : 'JPGR'[Math.floor(Math.random() * 4)];
+  const y = yw ? ys / yw : 1963 + Math.random() * 6;
+  const era = y < 1964.6 ? '63' : y < 1966.5 ? '65' : y < 1967.7 ? '67' : '68';
+  return {beatle, era};
+}
+function ranking() {
+  const out = [];
+  st.free.filter(Boolean).forEach(t => out.push({title: t, artist: 'The Beatles', pts: 3, cat: 'free'}));
+  CATS.forEach(c => (st.picks[c.id] || []).forEach(id => out.push({id, title: byId[id].title, artist: 'The Beatles', pts: 1, cat: c.id})));
+  return out.map((r, i) => ({rank: i + 1, ...r}));
+}
+async function send() {
+  if (!ENDPOINT) return;
+  const r = st.result, payload = {name: st.name, shortlist: 'beatles', dev: st.dev, result: WHO[r.beatle] + ' ' + ERAS[r.era].year,
+    ranking: [{rank: 0, title: 'RESULT: ' + WHO[r.beatle] + ' ' + ERAS[r.era].year, artist: '', pts: 0}, ...ranking()]};
+  try { await fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload)}); st.sent = true; save(); } catch (e) {}
+}
+const WAIT = ['מכניסים אותך ללהקה…', 'מסדרים לך תספורת של 1963…', 'מגהצים את החליפה…', 'בריאן אפשטיין חותם איתך…', 'ג׳ורג׳ מכוון לך את הגיטרה…', 'עוד רגע… רינגו מחפש את המקלות'];
+async function startSwap() {
+  if (!st.face || !SWAP) return;
+  $('r-wait').hidden = false; let w = 0; const tick = setInterval(() => $('r-waittxt').textContent = WAIT[++w % WAIT.length], 3500);
+  try {
+    if (!st.run) {
+      const r = await fetch(SWAP, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({img: st.face, beatle: st.result.beatle, era: st.result.era})});
+      const j = await r.json(); if (!j.run_id) throw new Error(j.error || 'no run'); st.run = j.run_id; save();
+    }
+    for (let i = 0; i < 60; i++) {
+      await new Promise(r => setTimeout(r, 4000));
+      const j = await (await fetch(SWAP + '?run=' + encodeURIComponent(st.run))).json();
+      if (j.status === 'DONE' && j.url) { st.swapUrl = j.url; save(); return setPhoto(); }
+      if (j.status === 'FAILED') throw new Error('failed');
+    }
+    throw new Error('timeout');
+  } catch (e) { $('r-wait').hidden = true; st.run = null; save(); toast(e.message === 'cap' ? 'נגמר התקציב לתמונות — יש לך את התמונה המקורית 🙂' : 'התמונה לא הצליחה הפעם — נסו "לענות מחדש" אח״כ', 3200); }
+  finally { clearInterval(tick); }
+}
+function setPhoto() {
+  const r = st.result;
+  $('r-img').src = st.swapUrl || `eras/${r.era}.jpg`;
+  $('r-wait').hidden = true; $('save').disabled = !st.swapUrl;
+}
+function renderResult() {
+  const r = st.result;
+  $('r-you').textContent = g(`${st.name}, {אתה|את}…`);
+  $('r-name').textContent = WHO[r.beatle]; $('r-era').textContent = `${ERAS[r.era].year} · ${ERAS[r.era].en}`;
+  $('r-roast').textContent = g(ROAST[r.beatle + r.era]);
+  const n = Object.values(st.picks).flat().length + st.free.filter(Boolean).length;
+  $('r-picks').textContent = n ? `שלחנו ${n} שירים לרשימת הערב ✓` : 'לא בחרת שירים, אז אנחנו נבחר בשבילך 😏';
+  setPhoto(); show('s-res');
+  if (st.face && !st.swapUrl) startSwap();
+}
+function finish() {
+  st.free = [$('free0').value.trim(), $('free1').value.trim()];
+  st.result = compute(); st.run = null; st.swapUrl = null; save();
+  show('s-drum'); send();
+  const msgs = ['סופרים את השירים…', 'מודדים את התספורת…', 'בודקים מי מנגן הכי חזק…'];
+  msgs.forEach((m, i) => setTimeout(() => $('drumtxt').textContent = m, i * 900));
+  setTimeout(renderResult, 2800);
+}
+$('save').onclick = async () => {
+  try { const b = await (await fetch(st.swapUrl)).blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `beatle-${st.name}.png`; a.click(); }
+  catch (e) { window.open(st.swapUrl, '_blank'); }
+};
+$('share').onclick = async () => {
+  const r = st.result, text = `יצא לי ${WHO[r.beatle]} (${ERAS[r.era].year}) 🎸 איזה ביטל את/ה? ${location.href}`;
+  if (st.swapUrl && navigator.canShare) {
+    try { const b = await (await fetch(st.swapUrl)).blob(); const f = new File([b], 'beatle.png', {type: b.type || 'image/png'});
+      if (navigator.canShare({files: [f]})) return await navigator.share({files: [f], text}); } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  if (navigator.share) { try { await navigator.share({text}); } catch (e) {} } else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+};
+$('again').onclick = () => { st.picks = {}; st.free = ['', '']; st.result = null; st.run = null; st.swapUrl = null; st.q = 0; save(); show('s-intro'); };
+
+/* ---------- resume ---------- */
+if (st.result) renderResult();
+</script>
+</body>
+</html>
